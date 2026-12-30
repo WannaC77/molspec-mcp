@@ -2,7 +2,7 @@
 """跨插件协同清单生成器：`scene_manifest.json` (v1.0)。
 
 只输出标准 JSON + 标准化学格式文件（`.pdb` / `.sdf` / `.obj`），
-保持 `pymol-mcp` 与 `blender-mcp` 零代码耦合。
+保持 `molspec-mcp` 与 `nanostage-mcp` 零代码耦合。
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def export_manifest(
     carbon_color: str = "#E8913A",
     altloc: str = "per_residue_primary",
 ) -> dict:
-    """导出可供 `blender-mcp` `bl_from_manifest` 直接消费的 `scene_manifest.json`。"""
+    """导出可供 `nanostage-mcp` `bl_from_manifest` 直接消费的 `scene_manifest.json`。"""
     out = Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
 

@@ -1,4 +1,4 @@
-"""Cross-platform environment discovery for pymol-mcp."""
+"""Cross-platform environment discovery for molspec-mcp."""
 from __future__ import annotations
 
 import os
@@ -34,8 +34,8 @@ def pymol_exe() -> str | None:
 
 
 def workdir() -> Path:
-    env = os.environ.get("PYMOL_MCP_WORKDIR")
-    p = Path(env).expanduser() if env else Path.home() / "pymol-mcp-out"
+    env = os.environ.get("MOLSPEC_MCP_WORKDIR")
+    p = Path(env).expanduser() if env else Path.home() / "molspec-mcp-out"
     p.mkdir(parents=True, exist_ok=True)
     return p
 

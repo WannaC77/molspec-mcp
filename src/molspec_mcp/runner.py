@@ -134,7 +134,7 @@ _SRC_DIR = str(Path(__file__).resolve().parents[1])
 
 
 def run_pmviz(func: str, cfg: dict, timeout: int = 600) -> dict:
-    """在 PyMOL 进程内调用 `pymol_mcp.pmviz.<func>(cfg)`。
+    """在 PyMOL 进程内调用 `molspec_mcp.pmviz.<func>(cfg)`。
 
     与 `run_script` 的区别：真正的业务代码在包里（可 lint、可单测），
     这里只负责"把 cfg 传进去、把 RESULT 拿回来"。
@@ -148,7 +148,7 @@ def run_pmviz(func: str, cfg: dict, timeout: int = 600) -> dict:
     body = (
         f"import sys\n"
         f"sys.path.insert(0, {_SRC_DIR!r})\n"
-        f"from pymol_mcp import pmviz as V\n"
+        f"from molspec_mcp import pmviz as V\n"
         f"with open({str(cfg_path)!r}, encoding='utf-8') as fh:\n"
         f"    CFG = json.load(fh)\n"
         f"RESULT.update(V.{func}(CFG))\n"

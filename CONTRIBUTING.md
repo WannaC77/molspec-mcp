@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping keep `pymol-mcp` accurate, minimal, and maintainable!
+Thank you for helping keep `molspec-mcp` accurate, minimal, and maintainable!
 
 ## Design Principles
 
@@ -15,7 +15,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-To also run PyMOL integration tests locally, set `PYMOL_EXE` and `PYMOL_MCP_SAMPLE_PDB` (for example, a local copy of RCSB `1K4T.pdb`).
+To also run PyMOL integration tests locally, set `PYMOL_EXE` and `MOLSPEC_MCP_SAMPLE_PDB` (for example, a local copy of RCSB `1K4T.pdb`).
 
 ## Pull Requests
 

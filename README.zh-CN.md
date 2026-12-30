@@ -1,4 +1,4 @@
-# pymol-mcp（中文说明）
+# molspec-mcp（中文说明）
 
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -11,15 +11,22 @@
 
 ---
 
+## 为什么叫 `MolSpec`？
+
+**MolSpec = Molecular Specification（分子规范书 / 分子精密蓝图）**。  
+就像建筑施工前必须先有严丝合缝的工程图纸与规格书一样，在论文图或答辩图正式产出之前，`MolSpec` 负责把分子的几何坐标、键级、芳环法向、盐桥、空间位阻与像素级 QA 全部**按规范算准、核实，并固化成 `scene_manifest.json`**。姊妹包 **[NanoStage](https://github.com/WannaC77/nanostage-mcp)**（纳米级影棚舞台）再把这份经过核验的蓝图搬上 Cycles 物理光影舞台。
+
+> **先核规范（`MolSpec`），再上舞台（`NanoStage`）。**（工具前缀保留 `pm_*`，直觉对应 PyMOL 后端。）
+
 ## 核心定位：让思想精准可视化，而不是冒充“自动发明”
 
 本工具的唯一目标：**可靠地把你的科学想法画准、画清、画漂亮**。  
 它**不用于**宣称从头发现新药或替代自由能计算/湿实验；所有写进图里或正文里的距离、π–π 夹角、盐桥、空间位阻、成药性指标与对接打分，都只作为**机制表达的严谨佐证**，且全部由程序计算并附自动化断言。
 
-## 与 `blender-mcp` 的分工
+## 与 `nanostage-mcp` 的分工
 
-- **`pymol-mcp`（本仓库）**：精确结构审计、相互作用定量表、中文避让标注机制图、SAR 2D 高亮对照、配体位阻/对接预检、导出真 SES `.obj` 与 `scene_manifest.json`。
-- **`blender-mcp`**：读取 `scene_manifest.json`（v1.0）渲染封面级 Cycles 3D 复合物图，并负责脂质体/PEG 化隐形脂质体/胶束等跨尺度纳米载体建模。
+- **`molspec-mcp`（本仓库）**：精确结构审计、相互作用定量表、中文避让标注机制图、SAR 2D 高亮对照、配体位阻/对接预检、导出真 SES `.obj` 与 `scene_manifest.json`。
+- **`nanostage-mcp`**：读取 `scene_manifest.json`（v1.0）渲染封面级 Cycles 3D 复合物图，并负责脂质体/PEG 化隐形脂质体/胶束等跨尺度纳米载体建模。
 
 两个仓库**零代码耦合、各自独立 `.venv`、按需单独启用**。
 
@@ -32,15 +39,15 @@
 ## 快速安装
 
 ```bash
-git clone https://github.com/WannaC77/pymol-mcp.git
-cd pymol-mcp
+git clone https://github.com/WannaC77/molspec-mcp.git
+cd molspec-mcp
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -e .
 # 如需可选分子对接工具 pm_dock：
 .venv/Scripts/python.exe -m pip install -e ".[docking]"
 ```
 
-PyMOL 请单独安装在 conda 环境（如 `conda create -n molviz -c conda-forge pymol-open-source`）；可通过环境变量 `PYMOL_EXE`、`VINA_EXE`、`PYMOL_MCP_WORKDIR` 覆盖默认探测路径。
+PyMOL 请单独安装在 conda 环境（如 `conda create -n molviz -c conda-forge pymol-open-source`）；可通过环境变量 `PYMOL_EXE`、`VINA_EXE`、`MOLSPEC_MCP_WORKDIR` 覆盖默认探测路径。
 
 ## 21 个 MCP 工具一览
 

@@ -22,8 +22,8 @@ def _data(*parts):
 
 sys.path.insert(0, str(ROOT / "src"))
 
-from pymol_mcp import figures, ligprep, paths, qa, runner  # noqa: E402
-from pymol_mcp.verify import diff_images  # noqa: E402
+from molspec_mcp import figures, ligprep, paths, qa, runner  # noqa: E402
+from molspec_mcp.verify import diff_images  # noqa: E402
 
 out = paths.workdir()
 report = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "workdir": str(out), "steps": []}
@@ -142,6 +142,6 @@ with tempfile.TemporaryDirectory() as _td:
 report["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
 passed = sum(1 for s in report["steps"] if s["ok"])
 report["summary"] = {"passed": passed, "failed": len(report["steps"]) - passed, "total": len(report["steps"])}
-p = out / f"pymol-smoke-{time.strftime('%Y%m%d-%H%M%S')}.json"
+p = out / f"molspec-smoke-{time.strftime('%Y%m%d-%H%M%S')}.json"
 p.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 print(json.dumps(report["summary"], ensure_ascii=False), "->", p)

@@ -16,4 +16,4 @@
   - Generalized `pm_ligand` to arbitrary SMILES / SDF / PubChem names.
   - Added `pm_ligand_fit` (multi-conformer MCS alignment with clash quantification), `pm_drug_profile` (Ro5/Veber/QED/SA/PAINS/Brenk), `pm_sar_grid` (MCS-aligned differential substituent highlighting), and optional `pm_dock` (AutoDock Vina 1.2.7 + Meeko 0.9.0).
 - **Cross-tool interoperability**:
-  - Added `pm_export_manifest` outputting `scene_manifest.json` (v1.0) for seamless rendering in `blender-mcp`.
+  - Added `pm_export_manifest` outputting `scene_manifest.json` (v1.0) for seamless rendering in `nanostage-mcp`.

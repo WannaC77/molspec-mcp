@@ -18,7 +18,7 @@ from .verify import check_image, diff_images
 MAX_CHARS = 24000
 
 server = MCPServer(
-    name="pymol",
+    name="molspec",
     title="PyMOL Structure, MedChem & Figures",
     version="0.4.0",
     instructions=(

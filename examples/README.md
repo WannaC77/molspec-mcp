@@ -15,7 +15,7 @@ Outputs per panel: final `.png` (with CJK PIL annotations & scalebar), `_raw.png
 ## 2. Export `scene_manifest.json` for Blender Cycles
 
 ```python
-from pymol_mcp import manifest
+from molspec_mcp import manifest
 
 manifest.export_manifest(
     struct="data/1K4T.pdb",
@@ -28,4 +28,4 @@ manifest.export_manifest(
 )
 ```
 
-Feed `./out_manifest/scene_manifest.json` directly into `blender-mcp`'s `bl_from_manifest` tool.
+Feed `./out_manifest/scene_manifest.json` directly into `nanostage-mcp`'s `bl_from_manifest` tool.

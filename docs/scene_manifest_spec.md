@@ -1,6 +1,6 @@
 # `scene_manifest.json` Specification (v1.0)
 
-`scene_manifest.json` decouples **structural fact extraction** (e.g., `pymol-mcp`) from **high-end 3D rendering** (e.g., `blender-mcp` or any custom renderer).
+`scene_manifest.json` decouples **structural fact extraction** (e.g., `molspec-mcp`) from **high-end 3D rendering** (e.g., `nanostage-mcp` or any custom renderer).
 
 ## Coordinate & Unit Contract
 

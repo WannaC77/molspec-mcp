@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CI-safe tests for pymol-mcp (pure-Python + RDKit always run; PyMOL/Vina skip cleanly if absent)."""
+"""CI-safe tests for molspec-mcp (pure-Python + RDKit always run; PyMOL/Vina skip cleanly if absent)."""
 from __future__ import annotations
 
 import os
@@ -9,9 +9,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from pymol_mcp import annotate, chem_typing, docking, ligprep, medchem, paths, pmviz, qa
+from molspec_mcp import annotate, chem_typing, docking, ligprep, medchem, paths, pmviz, qa
 
-SAMPLE_PDB = Path(os.environ.get("PYMOL_MCP_SAMPLE_PDB", "")) if os.environ.get("PYMOL_MCP_SAMPLE_PDB") else None
+SAMPLE_PDB = Path(os.environ.get("MOLSPEC_MCP_SAMPLE_PDB", "")) if os.environ.get("MOLSPEC_MCP_SAMPLE_PDB") else None
 
 
 class TestCoreOffline(unittest.TestCase):
@@ -102,10 +102,10 @@ class TestCoreOffline(unittest.TestCase):
         self.assertLess(ang, 1e-6)
 
 
-@unittest.skipUnless(paths.pymol_exe() and SAMPLE_PDB and SAMPLE_PDB.exists(), "PyMOL or PYMOL_MCP_SAMPLE_PDB unavailable")
+@unittest.skipUnless(paths.pymol_exe() and SAMPLE_PDB and SAMPLE_PDB.exists(), "PyMOL or MOLSPEC_MCP_SAMPLE_PDB unavailable")
 class TestPyMOLIntegration(unittest.TestCase):
     def test_audit_reports_raw_water_and_no_hardcoded_caveat(self):
-        from pymol_mcp import runner
+        from molspec_mcp import runner
 
         a = runner.run_pmviz("audit", {"struct": str(SAMPLE_PDB), "drop_water": True})["result"]
         self.assertTrue(a["ok"])
@@ -113,7 +113,7 @@ class TestPyMOLIntegration(unittest.TestCase):
         self.assertTrue(a["water_dropped"])
 
 
-@unittest.skipUnless(docking.vina_exe() and SAMPLE_PDB and SAMPLE_PDB.exists(), "Vina or PYMOL_MCP_SAMPLE_PDB unavailable")
+@unittest.skipUnless(docking.vina_exe() and SAMPLE_PDB and SAMPLE_PDB.exists(), "Vina or MOLSPEC_MCP_SAMPLE_PDB unavailable")
 class TestVinaIntegration(unittest.TestCase):
     def test_vina_exe_found(self):
         self.assertIsNotNone(docking.vina_exe())

@@ -33,7 +33,7 @@ def _data(*parts):
 
 sys.path.insert(0, str(ROOT / "src"))
 
-from pymol_mcp import annotate, figures, ligprep  # noqa: E402
+from molspec_mcp import annotate, figures, ligprep  # noqa: E402
 
 PDB = str(_data("1K4T.pdb"))
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_figs"

@@ -77,7 +77,7 @@ def _fetch_pubchem_smiles(name: str, timeout: int = 20) -> dict | None:
     q = urllib.parse.quote(name.strip())
     url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{q}/property/CanonicalSMILES,InChIKey/JSON"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "pymol-mcp/0.4"})
+        req = urllib.request.Request(url, headers={"User-Agent": "molspec-mcp/0.4"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8", "replace"))
         props = (data.get("PropertyTable") or {}).get("Properties") or []

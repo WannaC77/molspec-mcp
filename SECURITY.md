@@ -1,6 +1,6 @@
 # Security Policy
 
-`pymol-mcp` is designed as a **local stdio MCP server** running under the user's own OS account.
+`molspec-mcp` is designed as a **local stdio MCP server** running under the user's own OS account.
 
 ## Important Security Notes
 
@@ -10,4 +10,4 @@
 
 ## Reporting Issues
 
-Please open a private security advisory on GitHub (<https://github.com/WannaC77/pymol-mcp/security/advisories>) for any vulnerability report.
+Please open a private security advisory on GitHub (<https://github.com/WannaC77/molspec-mcp/security/advisories>) for any vulnerability report.
